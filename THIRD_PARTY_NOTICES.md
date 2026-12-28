@@ -2,7 +2,7 @@
 
 The folders in `modules/` are copies of skills written by other people. Each one was compared with its source repository, file by file, and carries its own `LICENSE`.
 
-The same change was made to all five: the skill's `SKILL.md` was renamed to `MODULE.md` and its YAML frontmatter was removed, so that Claude Code sees one skill here instead of six. Line endings were normalised. Other changes are listed under each module.
+The same change was made to all seven: the skill's `SKILL.md` was renamed to `MODULE.md` and its YAML frontmatter was removed, so that Claude Code sees one skill here instead of eight. Line endings were normalised. Other changes are listed under each module.
 
 ## angular-architect
 
@@ -29,6 +29,18 @@ The same change was made to all five: the skill's `SKILL.md` was renamed to `MOD
 - Changed file: `MODULE.md` only (renamed, frontmatter removed, a notice of the change added at the top). `reference/` and `scripts/` are unchanged.
 - `NOTICE.md` credits ehmo's platform-design-skills (MIT) for the iOS and Android reference files. The paths it names are the ones in the Impeccable repository; here they are `modules/impeccable/reference/ios.md` and `android.md`.
 - `scripts/modern-screenshot.umd.js` is https://github.com/qq15725/modern-screenshot, MIT, Copyright (c) 2021-present wxm. Its licence text is below.
+
+## unslop-ui
+
+- Source: https://github.com/felipebasurto/unslop-ui, `skills/unslop-ui`, version 2.0.0, commit `073666a5af`
+- Licence: MIT, Copyright (c) 2026 Felipe Basurto. Text in `modules/unslop-ui/LICENSE`.
+- Files: `MODULE.md` and the three files in `references/`, unchanged apart from the above.
+
+## code-humanizer
+
+- Source: https://github.com/LeonardNJU/code-humanizer, version 0.2.0, commit `8ffe07b2f1`
+- Licence: MIT, Copyright (c) 2026 Leonard (Shangao Li). Text in `modules/code-humanizer/LICENSE`.
+- Files: `MODULE.md`, unchanged apart from the above.
 
 ## no-ai-slop
 

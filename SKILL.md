@@ -1,17 +1,17 @@
 ---
 name: moeez-fe-code-agent
-description: All-in-one frontend and Angular coding agent by Moeez Amir. Bundles angular-architect (Angular components, services, routing, RxJS, tests), ui-ux-pro-max (UI/UX review, accessibility, layout, colour and type, with a searchable style database), design-taste-frontend (distinctive, non-templated visual design for landing pages, portfolios and redesigns), impeccable (design critique, audit, polish and refinement commands such as shape, bolder, quieter, typeset, layout and harden) and no-ai-slop (sharp, human writing for docs, PR descriptions and UI copy). Use when building or reviewing Angular code, fixing UI/UX issues, designing screens, or writing text people will read. The current repo's CLAUDE.md and rules override the bundled guidance.
+description: All-in-one frontend and Angular coding agent by Moeez Amir. Bundles angular-architect (Angular components, services, routing, RxJS, tests), ui-ux-pro-max (UI/UX review, accessibility, layout, colour and type, with a searchable style database), design-taste-frontend (distinctive, non-templated visual design for landing pages, portfolios and redesigns), impeccable (design critique, audit, polish and refinement commands), unslop-ui (strips the AI look from screens, UI copy and charts), code-humanizer (cleans up or prevents AI coding slop) and no-ai-slop (human writing for docs, PR descriptions and UI copy). Use when building or reviewing Angular code, fixing UI/UX issues, designing screens, cleaning up AI-written code or UI, or writing text people will read. The current repo's CLAUDE.md and rules override the bundled guidance.
 license: MIT for this file; each folder in modules/ keeps its own licence
 metadata:
   author: Moeez Amir
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Moeez FE code agent
 
 By Moeez Amir.
 
-Five skills in one: angular-architect, ui-ux-pro-max, design-taste-frontend, impeccable and no-ai-slop. Each lives in `modules/<name>/MODULE.md`, with its own files beside it. This file decides what to read and which rules win.
+Seven skills in one: angular-architect, ui-ux-pro-max, design-taste-frontend, impeccable, unslop-ui, code-humanizer and no-ai-slop. Each lives in `modules/<name>/MODULE.md`, with its own files beside it. This file decides what to read and which rules win.
 
 Paths below are relative to the folder holding this file: `.claude/skills/moeez-fe-code-agent/` in a repo, or `~/.claude/skills/moeez-fe-code-agent/` for a personal install.
 
@@ -39,6 +39,10 @@ Read the least that covers the task. Use the Read tool's `offset` and `limit` wi
 | Redesign of an existing page | design-taste-frontend **Redesign** |
 | A named design command: critique, audit, polish, shape, bolder, quieter, distill, harden, onboard, animate, colorize, typeset, layout, delight, clarify, adapt, optimize | impeccable **Command**, then that command's one file in `modules/impeccable/reference/` |
 | Design judgement on existing UI: "review this screen", "make it less bland", "tidy the hierarchy" | impeccable **Command** (pick the nearest command), instead of design-taste-frontend |
+| "Unslop", declutter or de-AI a screen, its copy or a chart | `modules/unslop-ui/MODULE.md`, whole |
+| Final pass after building or restyling a screen | unslop-ui, whole, on the files you changed (section 5c) |
+| Writing or changing code (more than a small edit) | code-humanizer **Guard** |
+| "Deslop" or clean up AI-written code, or review an AI-made diff | `modules/code-humanizer/MODULE.md`, whole |
 | Short prose: a commit message, PR title, a few lines of UI copy | no-ai-slop **Short** |
 | Longer prose: docs, PR descriptions, release notes | `modules/no-ai-slop/MODULE.md`, whole (about 2,700 tokens) |
 | Mixed tasks | Combine the rows |
@@ -68,6 +72,13 @@ Each entry is `offset, limit`, then the heading the range starts at. If that hea
 
 **impeccable**: `modules/impeccable/MODULE.md`
 - **Command** (about 2,700 tokens for MODULE.md, whole): read it, find the command in its Commands table, then read only that command's file in `modules/impeccable/reference/`. Sizes vary: `polish` and `audit` are about 2,000 tokens, `critique` about 11,000, `new-work` about 14,000. Read `craft-floor.md` (about 1,100 tokens) before any UI edit, as MODULE.md Setup says. Skip `live`, `generate`, `hooks`, `doctor`, `pin`, `init` and `document` unless the user asks for them by name (section 5b).
+
+**unslop-ui**: `modules/unslop-ui/MODULE.md`
+- Read it whole (about 5,000 tokens). Its `references/` files only when a rule sends you there.
+
+**code-humanizer**: `modules/code-humanizer/MODULE.md`
+- **Guard** (about 1,100 tokens): `130, 28` `**Mode C — Guard`, through Exploration; `102, 14` `## What NOT to flag`.
+- Cleanup or review: whole (about 4,000 tokens).
 
 **no-ai-slop**: `modules/no-ai-slop/MODULE.md`
 - **Short** (about 1,400 tokens): `40, 46` `## Words to cut`, through Patterns to cut.
@@ -99,6 +110,17 @@ Read `<skill-base-dir>` in `modules/impeccable/MODULE.md` as `modules/impeccable
 - **Overlap.** impeccable and design-taste-frontend both give design direction. Use impeccable when the task names a command or reviews existing UI, and design-taste-frontend for a new landing page or portfolio. Don't load both for one task.
 - **Where it loses.** impeccable says to "go all out" and to replace weak designs. In a product repo with its own component library, that gives way to the repo rules (section 4): keep the existing components (Kendo UI, Angular Material, Bootstrap or whatever the repo uses) and its SCSS variables, change nothing outside the requested screen, and treat `polish`, `layout`, `typeset`, `clarify` and `harden` as refinement, not redesign. Don't run `bolder`, `overdrive` or a new-work redesign unless asked.
 
+## 5c. The unslop-ui and code-humanizer modules
+
+Both cut things. In an existing product these stay, whatever the module says:
+
+- **Text the requirements specify**: titles, statuses, button labels, field labels, required marks, guidance and declarations that come from a user story, a design or a legal text. Keep it verbatim, even where unslop-ui would rename or delete it (U3, U22, U26, U29). List a doubtful string as a task.
+- **Theme and library behaviour**: the UI library's styling, grid row actions and the shared components are the product's own style.
+- **Structure the repo's rules require**, such as a registration in several places or an adapter with one implementation. These are not code-humanizer patterns 1, 4 or 6.
+- **Git**: code-humanizer's one-commit-per-pattern and `deslop:` messages don't apply. Commit only when the user asks, in the repo's message format.
+
+unslop-ui covers interfaces and charts; no-ai-slop covers prose. For a final pass, limit both modules to the current diff and report other findings.
+
 ## 6. Check before delivery
 
 - The layout works at 375 and 1440 wide, with no sideways scrolling.
@@ -108,3 +130,4 @@ Read `<skill-base-dir>` in `modules/impeccable/MODULE.md` as `modules/impeccable
 - Every subscription is cleaned up.
 - Specs are updated for changed code.
 - Prose people will read has been through the no-ai-slop module.
+- The new code passes code-humanizer's Guard audit, and new or restyled screens have had the unslop-ui pass.

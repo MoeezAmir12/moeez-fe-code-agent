@@ -1,12 +1,12 @@
 # moeez-fe-code-agent
 
-One Claude Code skill for frontend work. It bundles five open-source skills and adds a router on top: a single `SKILL.md` that reads your task, opens only the parts that apply, and settles it when two of them disagree.
+One Claude Code skill for frontend work. It bundles seven open-source skills and adds a router on top: a single `SKILL.md` that reads your task, opens only the parts that apply, and settles it when two of them disagree.
 
-![The router and its five modules](docs/overview.png)
+![The router and its seven modules](docs/overview.png)
 
 ## Why a router
 
-Each of the five skills is good at one thing, and loading them all for every task fills the context with rules you don't need. The largest one alone is about 22,000 tokens. The router sends a small wording fix to nothing at all, an RxJS question to one reference file, and a new form screen to about 3,800 tokens of UI rules.
+Each of the seven skills is good at one thing, and loading them all for every task fills the context with rules you don't need. The largest one alone is about 22,000 tokens. The router sends a small wording fix to nothing at all, an RxJS question to one reference file, and a new form screen to about 3,800 tokens of UI rules, plus a guard of about 1,100 tokens against sloppy code.
 
 It also sets an order of authority:
 
@@ -26,6 +26,9 @@ So if your Angular repo uses NgModules and a module prefers standalone component
 | New form, table or dashboard inside a product | `ui-ux-pro-max`, then the product UI part of `design-taste-frontend` |
 | Landing page, portfolio, redesign | `design-taste-frontend` |
 | A named design command: critique, audit, polish, typeset, layout, harden and others | `impeccable`, that command's file |
+| Any code change bigger than a small edit | `code-humanizer`, its guard rules |
+| Cleaning up AI-written code, or reviewing an AI-made diff | `code-humanizer` |
+| Taking the AI look off a screen, its copy or a chart, and a final pass on new screens | `unslop-ui` |
 | Docs, PR descriptions, release notes, UI copy | `no-ai-slop` |
 
 The reading plans in `SKILL.md` point at exact line ranges in the copies shipped here. If you update a module from its source, update those line numbers too.
@@ -61,10 +64,12 @@ Claude Code picks the skill up by itself for frontend work, or you can call it:
 /moeez-fe-code-agent review the invoice list for accessibility and small screens
 /moeez-fe-code-agent add a search box with debounce and cancel to the customer picker
 /moeez-fe-code-agent critique the onboarding screen, then polish what you find
+/moeez-fe-code-agent unslop the billing page
+/moeez-fe-code-agent review this diff for AI coding slop
 /moeez-fe-code-agent rewrite this PR description so a reviewer can follow it
 ```
 
-Before it hands work back, it checks the layout at 375 and 1440 px, labels, text contrast, leftover `console.log` calls, subscription clean-up, and whether the specs match the changed code.
+Before it hands work back, it checks the layout at 375 and 1440 px, labels, text contrast, leftover `console.log` calls, subscription clean-up, and whether the specs match the changed code. New code also gets the `code-humanizer` guard check, and new or restyled screens the `unslop-ui` pass.
 
 ## Layout
 
@@ -84,6 +89,8 @@ The router is by Moeez Amir. The modules are other people's work, and most of wh
 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Next Level Builder | MIT |
 | [design-taste-frontend](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT |
 | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache 2.0 |
+| [unslop-ui](https://github.com/felipebasurto/unslop-ui) | Felipe Basurto | MIT |
+| [code-humanizer](https://github.com/LeonardNJU/code-humanizer) | Leonard (Shangao Li) | MIT |
 | [no-ai-slop](https://github.com/petergyang/no-ai-slop) | Peter Yang | MIT |
 
 If one of them is all you need, install it from its own repo. You'll get the current version there.
